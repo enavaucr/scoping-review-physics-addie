@@ -1,0 +1,9 @@
+\ProvidesPackage{datetime}[2021/01/01 Stub for Frontiers]
+\makeatletter
+\newcommand{\newdateformat}[2]{\@namedef{#1}{#2}}
+\makeatother
+\newcommand{\monthname}[1][\the\month]{\ifcase#1\or January\or February\or March\or April\or May\or June\or July\or August\or September\or October\or November\or December\fi}
+\newcommand{\THEDAY}{\the\day}
+\newcommand{\THEMONTH}{\the\month}
+\newcommand{\THEYEAR}{\the\year}
+\newcommand{\currenttime}{00:00}

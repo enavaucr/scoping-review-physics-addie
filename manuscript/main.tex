@@ -1,0 +1,391 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Manuscript formatted with the official Frontiers LaTeX template (Version 3.4, FrontiersinHarvard)
+% Target journal: Frontiers in Education (Author-Date / Frontiers-Harvard referencing style)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[utf8]{FrontiersinHarvard}
+
+\usepackage{graphicx,url,hyperref,lineno,microtype,subcaption}
+\usepackage[onehalfspacing]{setspace}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{float}
+\usepackage{array}
+
+\raggedbottom
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{4}
+\setcounter{totalnumber}{6}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{2pt}
+\setlength{\LTpre}{8pt}
+\setlength{\LTpost}{8pt}
+
+\linenumbers
+
+\def\journal{Frontiers in Education}
+\def\keyFont{\fontsize{8}{11}\helveticabold }
+\def\firstAuthorLast{Arias-Navarro {et~al.}}
+\def\Authors{Eduardo Arias-Navarro\,$^{1,*}$, Tom\'as Rojas-Sol\'orzano\,$^{2}$, Carlos Arguedas-Matarrita\,$^{1}$ and Cesar Mora-Ley\,$^{3}$}
+\def\Address{$^{1}$Remote Experimentation Laboratory (LER), Universidad Estatal a Distancia (UNED), San Jos\'e, Costa Rica \\
+$^{2}$Universidad de Costa Rica (UCR), San Jos\'e, Costa Rica \\
+$^{3}$Center for Research in Applied Science and Advanced Technology (CICATA), Legaria Unit, Instituto Polit\'ecnico Nacional (IPN), Mexico City, Mexico}
+\def\corrAuthor{Eduardo Arias-Navarro}
+\def\corrEmail{earias@uned.ac.cr}
+
+\begin{document}
+\onecolumn
+\firstpage{1}
+
+\title[Remote Labs in Modern Physics]{Integrating instructional design and remote experimentation in modern physics education: a PRISMA-ScR scoping review on ADDIE, ultra-concurrent laboratories, and conceptual difficulties}
+
+\author[\firstAuthorLast ]{\Authors}
+\address{}
+\correspondance{}
+
+\extraAuth{}
+
+\maketitle
+
+\begin{abstract}
+
+\section{}
+\textbf{Introduction:} In distance education (DE), learning experimental modern physics is often an isolating and abstract experience for students balancing university coursework with employment, family responsibilities, and geographic distance. Although remote laboratories (RL) and ultra-concurrent laboratories (UCL) overcome spatial barriers and sequential access bottlenecks without hardware replication, research has prioritized networking architectures over instructional design and conceptual learning. This PRISMA-ScR scoping review maps three literatures—the systematic ADDIE instructional design framework (Analysis, Design, Development, Implementation, Evaluation), RL and UCL architectures, and conceptual difficulties in atomic spectra and blackbody radiation—to evaluate their intersection in distance higher education.
+
+\textbf{Methods:} A faceted search across Scopus ($n = 641$), Web of Science ($n = 530$), ERIC ($n = 586$), and Springer Nature Link ($n = 192$) under the Population-Concept-Context (PCC) framework retrieved $N = 1,949$ raw records. After computational deduplication ($329$ duplicates removed; $1,620$ unique records screened, including $n = 1,500$ in 2005--2026) and full-text assessment of $115$ reports ($90$ excluded), $N = 25$ included studies were synthesized across three thematic axes.
+
+\textbf{Results:} Synthesizing across axes indicates that remote hardware access alone does not automatically remediate entrenched misconceptions—such as deterministic Bohr orbits, equating spectral lines with single energy levels, or confusing continuous thermal emission with discrete transitions—without structured didactic scaffolding. Furthermore, UCL architectures enable simultaneous, timer-free access while preserving authentic metrological noise, yet zero included studies ($0/25$) integrate UCL with formal ADDIE instructional design in modern physics.
+
+\textbf{Discussion:} Documenting this empty three-way intersection establishes an empirical baseline for the Analysis phase of ADDIE and grounds a human-centered instructional design proposal to reconnect distance learners with authentic experimental quantum inquiry.
+
+\tiny
+\keyFont{ \section{Keywords:} scoping review, PRISMA-ScR, remote laboratories, ultra-concurrent laboratories, ADDIE instructional design, modern physics education, distance higher education}
+\end{abstract}
+
+\section{Introduction}
+
+Experimental work is an irreplaceable foundation in undergraduate engineering and science education. Beyond verifying theoretical formulas, authentic laboratory experiences foster essential engineering and scientific competencies, including mathematical modeling, experimental design, instrument calibration, sensory awareness of real-world metrological noise, and evidence-based argumentation \citep{feisel2005role, lockett2026investigation}. Traditionally, experimental education has been tethered to physical campus facilities. However, rapid massification of higher education, the expansion of distance education (DE) programs, and the steep capital and maintenance costs of specialized laboratory apparatus have generated severe accessibility barriers \citep{arguedas2021experience, escobar2026trends, heradio2016virtual}.
+
+To overcome these constraints, digital alternatives have proliferated, ranging from screen-based virtual simulations to internet-accessible remote laboratories \citep{sung2021enhancing, rosen2023mixed}. Within the broader domain of remote experimentation, two technological architectures coexist. On the one hand, classical real-time remote laboratories (RL), conceived as experimental designs that integrate software and hardware to conduct authentic scientific activities in real time over the internet \citep{orduna2018increasing, heradio2016virtual}, allow learners to interact directly with physical rigs located at distant institutions \citep{esquembre2015facilitating, caetano2022physics}. Nonetheless, classical remote laboratories based on synchronous real-time control inherit a fundamental bottleneck: hardware exclusivity. Because only one student or team can control actuators simultaneously, institutions must enforce rigid scheduling systems and sequential single-user access, severely restricting usage in large cohorts \citep{orduna2018increasing}.
+
+To overcome concurrency limits in large cohorts, the paradigm of the Ultra-Concurrent Laboratory (UCL) was established \citep{arguedas2021design, oldach2023ultra, navarro2024study, santamaria2024snell}. Developed collaboratively by Universidad Estatal a Distancia (UNED) of Costa Rica and LabsLand, the UCL paradigm uncouples real-time mechanical control from simultaneous access. By automating comprehensive parametric sweeps on real physical instruments and distributing multi-dimensional banks of authentic experimental videos and sensor measurements across optimized web architectures, hundreds of students can conduct genuine empirical investigations simultaneously and without sequential restrictions \citep{arguedas2021design, santamaria2024snell}.
+
+Despite these technological breakthroughs, a profound epistemic gap persists. In recent scoping and bibliometric reviews on RL and virtual laboratories across natural sciences and physics education, \citet{lizano2026development} and \citet{escobar2026trends} documented that research overwhelmingly concentrates on technical development (telecommunication protocols, HTML5, microservices, IoT architectures), while student learning and curricular integration are routinely treated as secondary validations. Furthermore, quantitative descriptive evidence from university physics cohorts indicates that deploying a UCL without a deliberate instructional design strategy does not automatically yield superior conceptual gains \citep{navarro2024study}.
+
+This gap is acutely evident in introductory modern physics and early quantum mechanics. Phenomena such as atomic emission/absorption spectra and blackbody radiation are notoriously counter-intuitive and plagued by resilient misconceptions \citep{ivanjek2020probing, savall2016identifying, savall2019problem}. Physics Education Research (PER) has shown that students routinely cling to classical, deterministic planetary models of the Bohr atom, associate a single spectral line with an isolated energy level rather than a quantum transition ($\Delta E = hc/\lambda$), and confuse continuous thermodynamic radiation from incandescent solids with quantized electronic transitions in gases \citep{kardaras2020teaching, savall2016identifying, ivanjek2020probing}. While remote implementations for blackbody radiation and atomic spectroscopy exist \citep{kreiter2016enhancing, meintzer2017evaluation}, simply providing remote digital access to an apparatus without intentional instructional scaffolding leaves conceptual difficulties unaddressed \citep{savall2016identifying, ivanjek2020probing}; the laboratory apparatus must be integrated into a structured, scaffolded instructional sequence.
+
+The ADDIE framework (Analysis, Design, Development, Implementation, Evaluation) \citep{branch2009instructional, fatmaryanti2024active, beck2023introducing, santamaria2025deployment} provides a systemic, iterative systems-engineering architecture that coordinates learner needs analysis, didactic task design, interactive resource development, delivery across DE platforms, and authentic competence evaluation. While historically evolving from diverse systems methodologies \citep{molenda2003search}, its structured five-phase cycle is intended to ensure that technology-mediated laboratories foster conceptual understanding rather than mechanical recipe-following.
+
+Unlike prior reviews that separately mapped RL in natural sciences \citep{lizano2026development}, bibliometric trends in virtual and remote physics labs \citep{escobar2026trends}, or general instructional design models in e-learning \citep{spatioti2023educational}, the present scoping review specifically examines the three-way intersection among systematic ADDIE instructional design, remote/ultra-concurrent experimentation, and documented conceptual difficulties in modern physics (atomic spectra and blackbody radiation). Developed under the PRISMA-ScR framework \citep{tricco2018prisma}, this review surveys four major electronic databases—Scopus, Web of Science, Springer Nature Link, and ERIC—and addresses four research questions:
+\begin{itemize}
+    \item \textbf{RQ1 (Technological dimension):} What functional architectures, metrological properties, and concurrency models differentiate real-time RL from UCL in physics and engineering education within DE?
+    \item \textbf{RQ2 (Pedagogical dimension):} How has the systematic ADDIE instructional design framework across its iterative phases been integrated into technology-mediated physics and experimental RL and UCL platforms?
+    \item \textbf{RQ3 (Disciplinary dimension):} What specific conceptual difficulties and alternative conceptions characterize student learning in atomic spectra and blackbody radiation, and what empirical laboratory affordances are required to remediate them?
+    \item \textbf{RQ4 (Contextual dimension):} What assessment methods, asynchronous participation patterns, and authentic evaluation frameworks characterize distance STEM and teacher-education students in DE?
+\end{itemize}
+
+\section{Materials and methods}
+
+\subsection{Methodological framework and PRISMA-ScR compliance}
+This scoping review is reported in accordance with the Preferred Reporting Items for Systematic reviews and Meta-Analyses extension for Scoping Reviews (PRISMA-ScR) \citep{tricco2018prisma} and the Joanna Briggs Institute (JBI) methodological guidance for scoping reviews \citep{peters2020updated}, building on the foundational scoping review framework of \citet{arksey2005scoping} and \citet{levac2010scoping}. Scoping reviews are designed to map the key concepts, evidence types, and knowledge gaps underpinning a complex, multifaceted domain. No separate review protocol was registered in OSF or PROSPERO prior to execution; the PRISMA-ScR audit checklist, query documentation, and computational extraction scripts are prepared for open release via GitHub and a persistent archive (Zenodo/OSF) upon publication.
+
+\subsection{Eligibility criteria: the PCC framework}
+In line with scoping review methodology \citep{levac2010scoping, peters2020updated}, eligibility criteria were iteratively refined during initial calibration following the Population-Concept-Context (PCC) format (Table \ref{tab:pcc_criteria}) to capture foundational anchors across each of the three thematic axes:
+\begin{itemize}
+    \item \textbf{Population (P):} Primarily undergraduate and graduate students in physics, engineering, and applied STEM disciplines (including pre-service physics teachers), alongside introductory physics and secondary-to-university transitional cohorts where foundational conceptual difficulties in modern physics or remote laboratory scaffolding are investigated.
+    \item \textbf{Concept (C):} At least one core component of the review's three-axis intersection: (i) the systematic ADDIE instructional design framework, (ii) RL and UCL experimental platforms, or (iii) the empirical diagnosis and remediation of persistent conceptual difficulties in atomic spectra and blackbody radiation.
+    \item \textbf{Context (C):} Formal higher education in DE, online, asynchronous, or blended environments (for Axis 1 and Axis 2 studies), complemented by face-to-face PER diagnostic and spectroscopy benchmarks (Axis 3) that inform the design requirements of modern physics RL. Bibliometric trend analyses were bounded to the 2005--2026 technological window.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\begin{singlespace}
+\footnotesize
+\caption{Inclusion and exclusion criteria structured under the Population-Concept-Context (PCC) framework.}
+\label{tab:pcc_criteria}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.18\textwidth} >{\raggedright\arraybackslash}p{0.39\textwidth} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{PCC element} & \textbf{Inclusion criteria} & \textbf{Exclusion criteria} \\
+\midrule
+\textbf{Population (P)} & Undergraduate and graduate students in engineering, computer science, physics, and STEM fields in physics courses, teacher education, and university transition cohorts; reference diagnostic studies in physics addressing persistent alternative conceptions. & Primary or compulsory early education; K--12 studies disconnected from university physics transition or foundational modern physics concepts. \\
+\textbf{Concept (C)} & The systematic ADDIE instructional design model integrated with RL and UCL and/or empirical diagnosis and remediation of conceptual difficulties in physics. & Purely virtual or numerical simulations lacking real physical hardware or telemetry; technical laboratory descriptions without pedagogical intervention or educational evaluation. \\
+\textbf{Context (C)} & Distance higher education, university, blended, or institutionally distributed settings (plus on-campus PER diagnostic benchmarks for Axis 3). & Non-formal extracurricular contexts or science outreach exhibitions without systematic learning assessment. \\
+\textbf{Study type} & Peer-reviewed empirical research articles, high-impact indexed conference proceedings (IEEE, ASEE, Frontiers in Education), foundational methodological works, and systematic/scoping reviews published between 2005 and 2026 in English, Spanish, or Portuguese. & Editorials, short abstracts, letters to the editor, outreach notes, or commercial technical reports without peer review. \\
+\bottomrule
+\end{tabularx}
+\end{singlespace}
+\end{table}
+
+\subsection{Information sources and search strategies}
+Searches were last executed on January 15, 2026 across four primary electronic databases: Scopus ($n = 641$), Web of Science (WoS) Core Collection ($n = 530$), ERIC (Education Resources Information Center, $n = 586$), and Springer Nature Link ($n = 192$). Search strings differed across repositories: WoS and Scopus combined three OR-joined thematic arms, whereas ERIC and Springer Nature Link used focused AND queries, and Scopus additionally applied a \texttt{PUBYEAR > 2012 AND PUBYEAR < 2027} and language filter. These cross-database differences are noted transparently as a methodological limitation. Table \ref{tab:search_strategies} details the customized boolean search equations executed across the four repositories.
+
+\begin{table}[H]
+\centering
+\begin{singlespace}
+\fontsize{6.5}{7.8}\selectfont
+\setlength{\tabcolsep}{4pt}
+\caption{Boolean search equations executed across the four primary electronic databases.}
+\label{tab:search_strategies}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.15\textwidth} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Database} & \textbf{Boolean search syntax} \\
+\midrule
+\textbf{Web of Science} & \texttt{TS=(("remote laboratory" OR "remote laboratories" OR "ultra-concurrent" OR "online laboratory" OR "online laboratories" OR "remote experiment" OR "remote experimentation") AND ("ADDIE" OR "instructional design" OR "didactic design" OR "didactic sequence" OR "didactic sequences" OR "teaching-learning sequence" OR "teaching-learning sequences" OR "guided inquiry")) OR TS=(("remote laboratory" OR "remote laboratories" OR "ultra-concurrent" OR "online laboratory" OR "online laboratories") AND ("physics" OR "modern physics" OR "spectroscopy") AND ("higher education" OR "engineering" OR "distance education" OR "learning outcome" OR "learning outcomes")) OR TS=(("atomic spectra" OR "atomic spectrum" OR "blackbody radiation" OR "black-body radiation") AND ("teaching" OR "learning" OR "difficulties" OR "misconceptions" OR "didactic" OR "didactics" OR "laboratory"))} \\
+\addlinespace
+\textbf{Scopus} & \texttt{(TITLE-ABS-KEY(("remote laboratory" OR "remote laboratories" OR "ultra-concurrent" OR "online laboratory" OR "online laboratories" OR "remote experiment" OR "remote experimentation") AND ("ADDIE" OR "instructional design" OR "didactic design" OR "didactic sequence" OR "didactic sequences" OR "teaching-learning sequence" OR "teaching-learning sequences" OR "guided inquiry" OR "learning outcome" OR "learning outcomes")) OR TITLE-ABS-KEY(("remote laboratory" OR "remote laboratories" OR "ultra-concurrent" OR "online laboratory" OR "online laboratories") AND ("physics" OR "modern physics" OR "spectroscopy") AND ("engineering" OR "higher education" OR "distance education")) OR TITLE-ABS-KEY(("atomic spectra" OR "atomic spectrum" OR "blackbody radiation" OR "black-body radiation") AND ("education" OR "teaching" OR "difficulties" OR "misconceptions" OR "laboratory"))) AND PUBYEAR > 2012 AND PUBYEAR < 2027 AND (LIMIT-TO(LANGUAGE, "English") OR LIMIT-TO(LANGUAGE, "Spanish") OR LIMIT-TO(LANGUAGE, "Portuguese"))} \\
+\addlinespace
+\textbf{ERIC} & \texttt{("remote laboratory" OR "remote laboratories" OR "online laboratory" OR "virtual laboratory") AND ("instructional design" OR "ADDIE" OR "didactic" OR "inquiry-based" OR "learning sequence") AND ("physics" OR "science education" OR "atomic spectra" OR "blackbody radiation")} \\
+\addlinespace
+\textbf{Springer Nature Link} & \texttt{("remote laboratory" OR "remote laboratories" OR "ultra-concurrent") AND ("ADDIE" OR "instructional design" OR "physics education" OR "atomic spectra" OR "blackbody radiation")} \\
+\bottomrule
+\end{tabularx}
+\end{singlespace}
+\end{table}
+
+\subsection{Study selection and PRISMA-ScR flow process}
+Records were deduplicated and screened following a structured, fully auditable process conforming to the PRISMA-ScR guidelines \citep{tricco2018prisma}. A total of $N = 1,949$ raw records were retrieved across the four primary indexed databases: Scopus ($n = 641$; $32.89\%$), ERIC ($n = 586$; $30.07\%$), Web of Science ($n = 530$; $27.19\%$), and Springer Nature Link ($n = 192$; $9.85\%$). Following computational deduplication via normalized DOIs and alphanumeric title matching, $329$ duplicate entries were removed (inter-database redundancy rate of $16.88\%$), yielding $N = 1,620$ unique records.
+
+Initial screening of titles and abstracts against the PCC eligibility criteria was conducted by the lead investigator, resulting in the exclusion of $1,505$ publications: (i) experimental physics, materials science, or observational astrophysics without educational intervention ($n = 805$), (ii) tangential mention of keywords without instructional design or remote laboratory focus ($n = 485$), and (iii) editorials, errata, or short conference abstracts ($n = 215$).
+
+The remaining $115$ reports were retrieved and assessed in full ($0$ unretrieved). Full-text eligibility, inclusion decisions, and specific exclusion reasons were reviewed among co-authors, resolving any ambiguity through consensus: (i) absence of an explicit instructional design or pedagogical validation framework ($n = 42$), (ii) purely algorithmic virtual simulations lacking authentic experimental telemetry or metrological noise ($n = 28$), and (iii) educational context outside higher or distance STEM education ($n = 20$). Consequently, a definitive analytical corpus of $N = 25$ included studies was retained for qualitative synthesis (Figure \ref{fig:prisma_flow}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{../figures/fig_prisma_flow_diagram.png}
+\caption{PRISMA-ScR flow diagram illustrating the multi-database search ($N=1,949$), computational deduplication ($n=329$), screening of unique records ($N=1,620$), full-text assessment ($n=115$), and final inclusion of $N=25$ included studies.}
+\label{fig:prisma_flow}
+\end{figure}
+
+\subsection{Data charting and content analysis}
+Each of the 25 included studies was charted in a standardized extraction matrix recording its primary database source (Scopus, WoS, Springer, ERIC), experimental technology, instructional design model, disciplinary physics topic, study design, and DOI. The data extraction template was piloted and calibrated on a 20\% sample of studies by the research team to ensure consistent categorization across technological, pedagogical, and disciplinary variables. Transparently, five of the 25 included studies (IDs 09, 10, 11, 13, and 18) involve members of this review team; their data extraction and qualitative synthesis were independently verified by non-participating team members. A mixed deductive-inductive categorical content analysis was deployed \citep{hsieh2005three, mayring2014qualitative}, organizing the 25 studies into three thematic axes: (1) Systematic Instructional Design (IDs 01--08), (2) Remote and Ultra-Concurrent Laboratory Paradigms (IDs 09--18), and (3) Conceptual Difficulties and Experimentation in Atomic Spectra and Blackbody Radiation (IDs 19--25).
+
+To contextualize the unscreened deduplicated corpus ($N = 1,620$), institutional affiliations were parsed using dictionary-based regular-expression matching across 29 countries (yielding $n = 992$ country affiliation occurrences; records lacking parsed country metadata were grouped as ``No Affiliation''). Dissemination venues were normalized case-insensitively, excluding non-venue platform labels (ProQuest LLC, Online Submission). Four bibliometric search facets (Remote/Ultra-Concurrent Experimentation, Instructional Design/ADDIE, Modern Physics/Spectra, and Higher/Distance Education) were evaluated via regular-expression matching over record titles and sources.
+
+\section{Results}
+
+\subsection{Bibliometric landscape and geographical mapping}
+Bibliometric mapping was performed on the $1,620$ unique unscreened records ($n = 1,500$ in the 2005--2026 technological window, and $n = 120$ prior to 2005) to contextualize the broader publication landscape alongside the $25$ included studies (Figures \ref{fig:temporal_and_sources}--\ref{fig:madurez_tecnopedagogica}).
+
+\subsubsection{Temporal trends, dissemination venues, and included study coverage}
+The longitudinal trajectory across the unscreened corpus from 2005 to 2026 exhibits three progressive phases (Figure \ref{fig:temporal_and_sources}):
+\begin{enumerate}
+    \item \textit{Foundational phase (2005--2014):} Counts ranging from 14 to 31 publications annually until 2012, rising to 55 in 2013 in part due to the Scopus post-2012 query boundary.
+    \item \textit{Platform consolidation and modern physics PER phase (2015--2019):} Sustained growth surpassing 70 publications annually in 2018--2019, driven by remote lab architectures \citep{esquembre2015facilitating, kreiter2016enhancing, meintzer2017evaluation} and PER diagnostics on atomic spectra and guided inquiry \citep{savall2016identifying, savall2019problem, husnaini2019effects}.
+    \item \textit{Recent expansion and instructional design phase (2020--2026):} Elevated output ranging from 109 to 149 unique publications annually (with 2026 [$n=125*$] representing partial/early-indexed ahead-of-print records as of January 2026), coinciding with broader adoption of remote experimentation and systematic instructional design \citep{fatmaryanti2024active, lee2024development, lockett2026investigation}.
+\end{enumerate}
+
+Within the final sample of $N = 25$ included studies, $60\%$ ($n = 15$) were published between 2020 and 2026, and $40\%$ ($n = 10$) between 2009 and 2019. Regarding primary database indexing in Table \ref{tab:synthesis}, 16 of the 25 included studies are indexed in \textit{Scopus}, 12 in \textit{Web of Science}, 5 in \textit{ERIC}, and 6 in \textit{Springer Nature Link} (with multi-database indexing overlaps such as \citealt{lee2024development} across Scopus, WoS, and SpringerLink, and \citealt{savall2016identifying, savall2019problem, ivanjek2020probing} across Scopus and WoS).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig_temporal_and_sources.png}
+\caption{\textbf{(A)} Chronological evolution of scientific publications across the deduplicated unscreened corpus ($n = 1,500$ in 2005--2026 of $N = 1,620$ total unique records; 2026* reflects early-indexed records through January 2026). \textbf{(B)} Top 12 dissemination venues by publication volume (normalized case-insensitively).}
+\label{fig:temporal_and_sources}
+\end{figure}
+
+\subsubsection{Global geographical distribution and research hubs}
+Author institutional affiliations mapped across the deduplicated unscreened corpus ($n = 992$ country affiliation occurrences) and the 25 included studies reveal a multi-continental research landscape (Figures \ref{fig:geographical_world_map} and \ref{fig:geographical_ranking}):
+\begin{itemize}
+    \item \textbf{North America:} Led by the United States (249 country affiliation occurrences; 25.1\% of identified country occurrences) and Canada (20 occurrences; 2.0\%), focusing on remote instrumental analysis at Athabasca University \citep{meintzer2017evaluation}, PER diagnostics in quantum spectroscopy \citep{ivanjek2020probing}, and student participation patterns in asynchronous RL \citep{rosen2023mixed}.
+    \item \textbf{Europe:} Represents a dense collaborative network led by Germany (84 occurrences; 8.5\%), the United Kingdom (68; 6.9\%), and Spain (56; 5.6\%), alongside Italy (37; 3.7\%), France (33; 3.3\%), Sweden (26; 2.6\%), Switzerland (23; 2.3\%), and Greece (19; 1.9\%). European groups have contributed remote hardware architectures \citep{esquembre2015facilitating, kreiter2016enhancing, lockett2026investigation} and problem-based teaching-learning sequences (TLS) in atomic spectroscopy \citep{savall2016identifying, savall2019problem, kardaras2020teaching}.
+    \item \textbf{Asia:} China (104 occurrences; 10.5\%) and India (44; 4.4\%) rank second and sixth globally, complemented by active contributions from Indonesia, South Korea, and Taiwan in technology-mediated experimentation and instructional design \citep{husnaini2019effects, ishafit2020arduino, fatmaryanti2024active, lee2024development}.
+    \item \textbf{Latin America:} Represented in the global Top 15 by Brazil (37 occurrences; 3.7\%, \citealt{caetano2021light, caetano2022physics}) and Argentina (18; 1.8\%, \citealt{navarro2024study}). Although Costa Rica does not appear in the global Top 15 volume ranking (cutoff $n = 18$), the Remote Experimentation Laboratory (LER) at UNED in Costa Rica, in collaboration with LabsLand and regional partners, has developed and deployed UCL architectures and instructional learning objects for massive DE cohorts \citep{arguedas2021design, arguedas2021experience, arguedas2022promotion}.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{../figures/fig_geographical_world_map.png}
+\caption{Global geographical distribution of scientific production across the deduplicated unscreened corpus ($N = 1,620$ unique records): world choropleth map based on author institutional affiliations.}
+\label{fig:geographical_world_map}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.68\textwidth]{../figures/fig_geographical_ranking.png}
+\caption{Top 15 most productive countries by author institutional affiliation ($n = 992$ identified country affiliation occurrences within the $N = 1,620$ unique corpus), displaying counts and percentage contributions.}
+\label{fig:geographical_ranking}
+\end{figure}
+
+\subsubsection{The techno-pedagogical divide: multidimensional heatmap and maturity matrix}
+To examine the geographic and thematic structure of the unscreened corpus ($N = 1,620$), a two-dimensional cross-tabulated heatmap was constructed between the four search facets and the leading institutional publishing countries, paired with a marginal right-edge bar chart displaying total facet-matching publications (Figure \ref{fig:heatmap_facetas_lugares}):
+\begin{itemize}
+    \item \textbf{Marginal totals (right-edge axis):} Higher / Distance Education ($\text{Total} = 325$) and Modern Physics / Spectra ($\text{Total} = 299$) represent the highest volume in Title/Abstract metadata, followed by Remote / Ultra-Concurrent Experimentation ($\text{Total} = 275$), whereas explicit Instructional Design / ADDIE Frameworks ($\text{Total} = 124$) remain the most constrained facet.
+    \item \textbf{Geographical distribution of facets:} Among affiliated records, the United States leads Modern Physics ($n = 94$) and Higher Education ($n = 43$); the United Kingdom precedes Germany in Modern Physics ($25$ vs. $16$) and ties in Remote Experimentation ($8$ vs. $8$). Brazil contributes $9$ Modern Physics, $5$ Higher Education, $4$ Remote, and $1$ ADDIE record. Notably, records lacking parsed country metadata (``No Affiliation'', largely from ERIC) constitute the largest single column ($103$ of $124$ ADDIE-facet records).
+    \item \textbf{Empty multidomain intersection:} Across the 25 included studies (Figure \ref{fig:madurez_tecnopedagogica}), cross-tabulating experimental architecture against instructional formalization shows that: (i) \textit{Classical RL} comprises $1$ Formal ADDIE (ID 01), $8$ Guided/Structured Design (IDs 02, 06, 07, 08, 13, 14, 15, 23), and $5$ Unformalized/Diagnostic (IDs 12, 16, 17, 18, 19); (ii) \textit{Theoretical/Review} comprises $2$ Formal ADDIE (IDs 03, 04); (iii) \textit{On-Campus/Diagnostic} comprises $2$ Guided/Structured (IDs 21, 24) and $3$ Unformalized/Diagnostic (IDs 20, 22, 25); (iv) \textit{Virtual Simulation/Online} comprises $1$ Guided/Structured (ID 05); and (v) \textit{UCL} comprises $3$ Guided/Structured (IDs 09, 10, 11) and zero studies ($0/25$) in the \textit{UCL} $\times$ \textit{Formal ADDIE} quadrant. As a methodological caveat, because ``ultra-concurrent'' is a 2021 coinage by the UNED/LabsLand group, this cell is empty partly by terminology unless functional equivalents (such as batch or data-bank remote labs) are considered under other labels.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../figures/fig_heatmap_facets_countries.png}
+\caption{Cross-tabulated multidimensional heatmap of the four search facets against countries of author affiliation (including unparsed ``No Affiliation'' records), with an aligned marginal right-edge bar chart showing total facet-matching articles ($N = 1,620$ unscreened corpus).}
+\label{fig:heatmap_facetas_lugares}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.68\textwidth]{../figures/fig_technopedagogical_maturity_25.png}
+\caption{Techno-pedagogical maturity matrix of the 25 included studies, illustrating the exact distribution across experimental architectures and instructional frameworks and highlighting the empty cell ($0$ studies) at the intersection of UCL and Formal ADDIE.}
+\label{fig:madurez_tecnopedagogica}
+\end{figure}
+
+\subsection{Overview of the 25 synthesized included studies}
+Table \ref{tab:synthesis} presents the 25 included studies synthesized in this review, specifying their database indexing, experimental technology, instructional framework, disciplinary content, and principal contribution.
+
+\begin{singlespace}
+{\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{xltabular}{\textwidth}{c >{\raggedright\arraybackslash}p{0.17\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} >{\raggedright\arraybackslash}p{0.13\textwidth} >{\raggedright\arraybackslash}p{0.13\textwidth} >{\raggedright\arraybackslash}p{0.13\textwidth} >{\raggedright\arraybackslash}X}
+\caption{Analytical matrix and database indexing of the 25 included studies synthesized in this review ($N = 25$).}\label{tab:synthesis} \\
+\toprule
+\textbf{ID} & \textbf{Authors (year)} & \textbf{Database indexing} & \textbf{Technology} & \textbf{Instructional framework} & \textbf{Physics content} & \textbf{Core contribution} \\
+\midrule
+\endfirsthead
+
+\multicolumn{7}{c}{{\bfseries \tablename\ \thetable{} -- Continued from previous page}} \\
+\toprule
+\textbf{ID} & \textbf{Authors (year)} & \textbf{Database indexing} & \textbf{Technology} & \textbf{Instructional framework} & \textbf{Physics content} & \textbf{Core contribution} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{7}{r}{{\textit{Continued on next page \dots}}} \\
+\endfoot
+
+\bottomrule
+\endlastfoot
+01 & \citet{fatmaryanti2024active} & Scopus, Web of Science & Authentic Remote Lab & \textbf{ADDIE Model} \& Active Learning & Experimental Physics ($N=28$) & Applies all 5 ADDIE phases to engineer and validate an authentic remote physics lab for prospective teachers ($N=28$), yielding significant gains in multiple representations ($p<0.001$). \\
+02 & \citet{lee2024development} & Scopus, WoS, Springer & University Remote Lab Sessions & \textbf{Systematic Remote Lab Design (BLEND)} & University STEM Labs ($N=79$) & Develops and evaluates a systematic instructional design methodology (BLEND) aligned with iterative design phases to structure university remote laboratory sessions ($N=79$). \\
+03 & \citet{branch2009instructional} & SpringerLink & Technology-Mediated Learning & \textbf{ADDIE Model} Framework & Higher Education Instructional Design & \textbf{Foundational ADDIE work:} Establishes the iterative 5-phase ADDIE systems methodology and Analysis phase diagnostic protocols. \\
+04 & \citet{spatioti2023educational} & ERIC & Distance \& E-Learning Environments & \textbf{ADDIE Model}, Bloom \& Kirkpatrick & Distance Higher Education (23 studies) & \textbf{Systematic Review:} Synthesizes instructional design models in distance e-learning, evaluating ADDIE's impact on cognitive performance, self-regulation, and learning outcomes. \\
+05 & \citet{husnaini2019effects} & ERIC & Online vs. Physical Lab & Guided Inquiry Scaffolding & Physics (Harmonic Motion, $N=68$) & Compares guided inquiry virtual simulation (PhET) vs. physical lab for pendulum motion, demonstrating the necessity of structured pedagogical scaffolding. \\
+06 & \citet{ishafit2020arduino} & ERIC & Arduino \& LabVIEW Remote Lab & Web-Based Guided Experimental Inquiry & Physics Education (Magnetic Field of Coils) & Develops and validates a real-time web-based remote data acquisition system with Arduino and LabVIEW for coil magnetic field experiments with guided inquiry. \\
+07 & \citet{tho2018implementation} & ERIC & Remote Laboratory (RL) System & Mixed-Methods Learner-Centered Design & Experimental Science Education & Evaluates usability, student perceptions, and learning outcomes of a multi-experiment remote laboratory system using learner-centered mixed methods. \\
+08 & \citet{lockett2026investigation} & Scopus & STEM Online \& Remote Labs & \textbf{Constructive Alignment} Taxonomy & Distance Higher Education & Maps learning objectives across online STEM labs, establishing constructive alignment between pedagogical design, empirical data, and assessment rubrics. \\
+09 & \citet{arguedas2021design} & Scopus, Web of Science & \textbf{Ultra-Concurrent Lab} (UNED) & Autonomous Distance Learning & Experimental Sciences (Chemistry Titration) & Establishes the Ultra-Concurrent Laboratory architecture using real physical datasets for scalable, simultaneous remote experimentation. \\
+10 & \citet{navarro2024study} & Scopus, Web of Science & \textbf{Ultra-Concurrent Lab} & Quantitative Descriptive Study & University Physics (Free Fall, $N=68$) & Evaluates an ultra-concurrent physics lab in distance cohorts, indicating that conceptual gains depend on structured didactic design. \\
+11 & \citet{arguedas2022promotion} & SpringerLink & \textbf{Remote \& Ultra-Concurrent Labs} & Regional Didactic Sequence Integration & University Physics in Latin America & Systematizes remote and ultra-concurrent experimentation across three Latin American universities, evaluating didactic integration sequences. \\
+12 & \citet{orduna2018increasing} & SpringerLink & \textbf{LabsLand Federation Platform} & Inter-Institutional Sharing Ecosystem & Global Engineering \& Physics Education & Establishes the federated sharing architecture enabling scalable, institutional remote laboratories. \\
+13 & \citet{arguedas2021experience} & Scopus, WoS, Springer & VISIR Remote Lab (UNED) & Guided Distance Sequences & Physics (Electric Circuits) & Systematizes the institutional deployment of the VISIR remote lab at UNED Costa Rica, identifying scaffolding needs for distance learners. \\
+14 & \citet{esquembre2015facilitating} & Scopus, Web of Science & Virtual \& Remote Labs (EJS) & Active Scientific Inquiry & Physics \& Engineering & Epistemologically distinguishes mathematical simulations from authentic remote laboratories with real instrumental uncertainty and telemetry. \\
+15 & \citet{caetano2021light} & Scopus & Physics Remote Lab & \textbf{Epistemologically Contextualized Inquiry} & Astrophysics \& Photometry (Cepheid Light Curves) & Proposes an epistemologically contextualized investigative sequence in a remote physics lab analyzing Cepheid variable star light curves in teacher education. \\
+16 & \citet{caetano2022physics} & Scopus, Web of Science & Real-Time Physics Remote Lab & Quantitative Error \& $\chi^2$ Fitting & University Physics (Standing Waves) & Metrologically validates a real-time physics remote lab, demonstrating rigorous statistical curve fitting ($\chi^2_{\text{red}}=1.66$) on authentic experimental data. \\
+17 & \citet{rosen2023mixed} & SpringerLink & Asynchronous Remote Labs & \textbf{Mixed-Methods} Participation Study & Undergraduate Physics ($N=272$) & Identifies student participation profiles (\textit{contributors, lurkers, outsiders}), demonstrating that isolated participation negatively impacts self-efficacy. \\
+18 & \citet{arguedas2016remote} & Scopus & Physics Teaching Remote Labs & Didactic-Technological State of the Art & University \& High School Physics & Analyzes pedagogical and technical requirements for integrating remote laboratories into physics teaching. \\
+19 & \citet{meintzer2017evaluation} & Scopus, Web of Science & Remote Instrumental Lab & Distance vs. In-Person Comparison & Analytical Chemistry / Atomic Absorption ($N=70$) & Remote instrumental analysis laboratory in distance higher education; reports academic achievement comparable to in-person instruction. \\
+20 & \citet{savall2016identifying} & Scopus, Web of Science & Spectroscopy Diagnostics & PER / Quantum Transition Model & \textbf{Atomic Emission \& Absorption Spectra} & Diagnoses persistent classical-quantum hybrid misconceptions (deterministic Bohr orbits and photon-electron collisions) in atomic spectra across high school and university cohorts. \\
+21 & \citet{savall2019problem} & Scopus, Web of Science & Spectroscopic Experiments & \textbf{Problem-Based TLS} Sequence & \textbf{Atomic Spectra} \& Quantization & Validates a problem-based teaching-learning sequence that overcomes deterministic Bohr orbits and consolidates quantum transitions ($\Delta E=hf$). \\
+22 & \citet{ivanjek2020probing} & Scopus, Web of Science & Diffraction \& Discharge Lamps & Empirical PER Investigation & \textbf{Discrete \& Continuous Spectra} ($N>1,000$) & Large-scale empirical investigation of student reasoning regarding the formation of spectra and how spectrometer apparatus produces discrete lines. \\
+23 & \citet{kreiter2016enhancing} & Scopus, Web of Science & \textbf{Blackbody Radiation Remote Lab} & Online Inquiry (Graasp / iLab) & \textbf{Blackbody Thermal Radiation} & Implements an HTML5/iLab remote laboratory for blackbody radiation integrated into online inquiry spaces (Graasp) for experimental verification of Planck's law. \\
+24 & \citet{kardaras2020teaching} & Scopus & Digital Spectrometry (RSpec/Tracker) & Guided Inquiry Teaching-Learning Module & \textbf{Blackbody Radiation \& Wien's Law} & Guided inquiry module analyzing real continuous stellar spectra via digital spectrometry (RSpec/Tracker), contrasting continuous thermal and discrete spectra. \\
+25 & \citet{bezen2021does} & ERIC & Concept Maps \& Qualitative Diagnosis & Case Study of Cognitive Structures & \textbf{Blackbody Radiation \& Wien's Law} ($N=18$) & Identifies pre-service physics teachers' cognitive structures and alternative conceptions regarding thermal radiation and Wien's displacement law. \\
+\bottomrule
+\end{xltabular}
+}
+\end{singlespace}
+
+\subsection{Technological evolution in remote experimentation: from sequential real-time RL to UCL (RQ1)}
+The synthesized studies capture a decisive architectural evolution in remote experimentation. Classical real-time RL rely on synchronous point-to-point connections in which a single client takes exclusive command of physical actuators \citep{esquembre2015facilitating, arguedas2021experience, caetano2022physics}. While synchronous remote control preserves real-time hardware interaction, it creates sequential access bottlenecks when deployed across large distance-education cohorts.
+
+To provide experimental access at scale without multiplying hardware costs, \citet{arguedas2021design} (ID 09) formalized the UCL architecture at UNED Costa Rica in collaboration with LabsLand, which has been further evaluated in university physics by \citet{navarro2024study} (ID 10) and \citet{arguedas2022promotion} (ID 11), and expanded in complementary engineering contexts outside the included corpus \citep{oldach2023ultra, santamaria2024snell}. Rather than streaming exclusive relay control to one user at a time, the physical apparatus executes a comprehensive parameter grid under controlled metrological conditions, and the platform dynamically serves the recorded empirical video streams and sensor arrays.
+
+Cross-analysis of the included studies in Axis 2 (IDs 09--18) and Axis 3 (IDs 19, 23) highlights two core metrological properties:
+\begin{enumerate}
+    \item \textit{Preservation of metrological noise and instrumental uncertainty:} Unlike virtual simulations that evaluate idealized equations devoid of dispersion \citep{esquembre2015facilitating} (ID 14), RL and UCL datasets preserve detector thermal fluctuations, optical resolution limits, and calibration uncertainties \citep{caetano2022physics} (ID 16). Complementary laboratory literature outside the 25 included studies \citep{rozanski2025effect} likewise underscores how sensor calibration and regression choices govern measurement accuracy (0.8\% to 12\%) when determining Planck's constant.
+    \item \textit{Institutional sustainability in distance higher education:} Multi-year deployments at UNED Costa Rica \citep{arguedas2021design, arguedas2021experience} (IDs 09, 13) and regional collaborations \citep{arguedas2022promotion} (ID 11) indicate that pairing synchronous RL (such as VISIR and HIVE) with UCL architectures expands 24/7 access for geographically dispersed DE cohorts.
+\end{enumerate}
+
+\subsection{The ADDIE instructional design framework in technology-mediated physics (RQ2)}
+A central finding of this review is that technological access to RL or UCL hardware does not automatically translate into conceptual mastery. As reported by \citet{navarro2024study} (ID 10) in their quantitative descriptive study of distance physics undergraduates ($N = 68$), meaningful engagement with a UCL depends on the didactic scaffolding embedded in the experimental sequence. Similarly, \citet{ivanjek2020probing} (ID 22) ($N > 1,000$ undergraduates) revealed that without explicit conceptual bridging, students struggle to understand how the physical elements of an optical spectrometer (slit, prism/grating, screen) produce discrete line spectra.
+
+Within Axis 1 (IDs 01--08), only four studies explicitly examine ADDIE or systematic instructional design (IDs 01--04), and only ID 01 applies all five phases to a physics RL, whereas IDs 05--08 investigate guided inquiry or constructive alignment without ADDIE:
+\begin{itemize}
+    \item \textbf{Foundational systematic design (Analysis baseline):} As established in the foundational textbook by \citet{branch2009instructional} (ID 03) and synthesized in the e-learning review by \citet{spatioti2023educational} (ID 04), the Analysis phase represents the diagnostic baseline in systems instructional engineering, providing a structured framework to assess learner prerequisites, misconceptions, and technological constraints before authoring materials.
+    \item \textbf{Design, development, and implementation in RL:} \citet{fatmaryanti2024active} (ID 01) applied all five ADDIE phases to structure an authentic physics RL for $N = 28$ prospective physics teachers, reporting statistically significant gains ($p < 0.001$) across verbal, mathematical, and graphical representations. Complementarily, \citet{lee2024development} (ID 02) developed and evaluated a systematic blended RL design methodology (BLEND, $N = 79$) emphasizing structured pre-lab activation, while \citet{lockett2026investigation} (ID 08) mapped constructive alignment between online STEM laboratory tasks and competence-based rubrics.
+    \item \textbf{Need for pedagogical scaffolding:} As evidenced by \citet{husnaini2019effects} (ID 05) in a secondary-school comparison of guided-inquiry PhET simulations versus physical pendulum labs ($N = 68$), and by \citet{tho2018implementation} (ID 07) and \citet{ishafit2020arduino} (ID 06) in science RL, structured pedagogical scaffolding and formative feedback are critical to prevent cognitive dispersion during remote or online experimentation.
+\end{itemize}
+
+\subsection{Conceptual difficulties and alternative conceptions in modern physics: atomic spectra and blackbody radiation (RQ3)}
+Synthesis of the included studies in Axis 3 (IDs 19--25) identifies three primary conceptual challenges in spectroscopy and thermal radiation:
+\begin{enumerate}
+    \item \textbf{Persistence of hybrid classical-quantum Bohr orbits:} \citet{savall2016identifying} (ID 20) demonstrated that high-school and university students interpret atomic spectra through hybrid classical-quantum models, viewing stationary states as deterministic planetary trajectories and assuming photons pre-exist inside the atom or collide mechanically with electrons.
+    \item \textbf{The one-line-to-one-level misconception:} In their large-scale study of over 1,000 science and engineering undergraduates, \citet{ivanjek2020probing} (ID 22) investigated student reasoning during experimental spectroscopy: rather than interpreting each spectral line as a quantum transition between two discrete energy levels ($\Delta E = |E_f - E_i| = hc/\lambda$), students frequently associate each spectral line with a single energy level ($E_n$). \citet{savall2019problem} (ID 21) validated a problem-based Teaching-Learning Sequence (TLS) where learners iteratively construct quantum energy-level diagrams from spectral data, while \citet{meintzer2017evaluation} (ID 19) showed that remotely controlled atomic absorption spectroscopy in distance higher education ($N = 70$) achieves academic achievement comparable to on-campus instruction.
+    \item \textbf{Continuous blackbody radiation vs. discrete spectra:} Within the included corpus, \citet{kardaras2020teaching} (ID 24) addressed student confusion between continuous thermal spectra and discrete atomic line emission using a guided inquiry module analyzing real stellar spectra and Wien's displacement law ($\lambda_{\max} T = b$) via digital spectrometry (RSpec and Tracker), and \citet{bezen2021does} (ID 25) mapped pre-service teachers' cognitive structures and alternative conceptions regarding thermal radiation ($N = 18$). In the RL domain, \citet{kreiter2016enhancing} (ID 23) implemented an HTML5/iLab blackbody radiation RL integrated into online inquiry spaces (Graasp), though without testing conceptual change. Supporting PER literature outside the 25 included studies \citep{passon2017planck, gonzalez2021wien, safari2021blackbody, sarah2024fostering} further contextualizes these challenges in teaching Planck's law and thermal radiation.
+\end{enumerate}
+
+\subsection{Contextual needs, asynchronous participation, and assessment in distance engineering (RQ4)}
+Analyzing the contextual and evaluative dimension (RQ4) across the included studies \citep{meintzer2017evaluation, arguedas2021design, arguedas2021experience, caetano2021light, caetano2022physics, rosen2023mixed, lockett2026investigation} yields three guidelines:
+\begin{itemize}
+    \item \textit{Collaborative scaffolding in asynchronous RL:} Through a mixed-methods study of $N = 272$ undergraduates in asynchronous physics RL, \citet{rosen2023mixed} (ID 17) classified learners into \textit{contributors}, \textit{lurkers}, and \textit{outsiders}, finding that isolated \textit{outsiders} exhibit lower physics laboratory self-efficacy. Instructional designs for asynchronous labs should therefore embed peer data cross-validation and structured discussion channels.
+    \item \textit{Multiple representations and statistical curve fitting:} As shown by \citet{fatmaryanti2024active} (ID 01), \citet{caetano2021light} (ID 15), and \citet{caetano2022physics} (ID 16), assessment in remote university physics should evaluate students' ability to translate between raw empirical observations, graphical plots, and $\chi^2$ statistical regressions with uncertainty propagation.
+    \item \textit{Alignment with distance learner profiles:} Included implementations at UNED Costa Rica \citep{arguedas2021design, arguedas2021experience} (IDs 09, 13) and distance universities \citep{meintzer2017evaluation, lockett2026investigation} (IDs 19, 08)—alongside contextual deployments outside the corpus \citep{santamaria2024snell, santamaria2025deployment}—indicate positive learner engagement when remote laboratories are paired with modular instructional sequences suited to non-traditional schedules.
+\end{itemize}
+
+\section{Discussion}
+
+\subsection{Bridging the techno-pedagogical divide and the critical void in modern physics}
+The bibliometric and qualitative findings of this scoping review reveal a decisive techno-pedagogical divide: among the 25 included studies, zero studies simultaneously integrate physical remote or ultra-concurrent hardware, an explicit ADDIE instructional design framework, and remediation of quantum conceptual difficulties. When surveying the landscape of the past two decades, a marked asymmetry becomes evident: while remote experimental benches have proliferated for classical mechanics and direct-current circuits \citep{heradio2016virtual, escobar2026trends}, modern physics has remained largely underrepresented in distance experimental learning.
+
+This critical void speaks directly to a human and pedagogical challenge. Quantum and relativistic phenomena cannot be directly perceived by everyday human senses, and traditional instruction has often relied on abstract deductive formalism detached from empirical engagement. Conversely, when universities rely solely on idealized computer simulations, students may perceive pre-computed animations devoid of real metrological noise, instrumental calibration limits, and physical uncertainty \citep{caetano2022physics, navarro2024study}. Even when remote hardware exists, deployments lacking structured pedagogical scaffolding risk functioning as isolated technological showcases \citep{esquembre2015facilitating, orduna2018increasing}: learners trigger an instrument, generate a plot, and finish the session without confronting prior misconceptions—continuing to picture deterministic Bohr orbits or equating a spectral line with a static energy level rather than a quantum transition \citep{savall2016identifying, ivanjek2020probing}. Expanding access to hardware alone does not guarantee conceptual understanding.
+
+\subsection{The synergy between ADDIE, RL, and UCL: a proposed human-centered framework}
+In response to this empty intersection, coupling the systematic ADDIE instructional framework with remote and ultra-concurrent experimentation is proposed as a novel, human-centered framework for distance modern physics education. Rather than treating ADDIE as a rigid bureaucratic checklist, this integration re-centers the distance learner's lived experience within the experimental ecosystem:
+
+\begin{itemize}
+    \item \textbf{Fostering scientific agency among distance learners:} Distance higher education students frequently navigate geographical isolation, demanding professional obligations, and family responsibilities. Integrating authentic spectrometers, discharge tubes, and thermal radiators into ultra-concurrent interfaces structured under ADDIE would enable students to acquire real light measurements, record and analyze empirical emission spectra, and grapple with authentic metrological uncertainty at times compatible with their schedules.
+    \item \textbf{Empathetic scaffolding of conceptual difficulties:} Within ADDIE, student misconceptions are not treated as intellectual deficiencies to be penalized, but rather as intuitive prior models that should be diagnostically identified during the Analysis phase and scaffolded through structured tasks in Design and Development. By anticipating the persistent confusion between continuous thermal emission and quantized atomic transitions \citep{kardaras2020teaching}, instructional sequences can create contrastive scenarios where students formulate hypotheses, compare continuous and discrete spectra, and engage in reflective conceptual restructuring.
+    \item \textbf{Promoting equity and self-regulated pacing in UCL:} In classical RL governed by rigid booking slots or session time limits, time pressure can lead students to rush measurements rather than pause for analytical reflection. The UCL architecture \citep{arguedas2021design, navarro2024study} is designed to remove this bottleneck by enabling simultaneous, unrestricted access to authentic empirical datasets, allowing distance learners to pause, repeat trials, fit regressions, and collaborate with peers at their own self-regulated pace.
+\end{itemize}
+
+\subsection{Proposed ADDIE design principles for experimental modern physics}
+Synthesizing the three thematic axes yields four proposed, transferable design principles to guide future empirical implementations of ADDIE in experimental modern physics (noting that these proposals remain to be tested together in future interventions):
+\begin{enumerate}
+    \item \textbf{Contrastive empirical workspace:} Structuring integrated sequences that juxtapose continuous thermal sources (blackbody incandescence, \citealt{kreiter2016enhancing, kardaras2020teaching}) and discrete atomic discharge tubes (Balmer and Rydberg series, \citealt{savall2019problem, ivanjek2020probing}) within a unified analytical interface, enabling students to examine the conceptual boundary between classical thermodynamics and quantum discretization.
+    \item \textbf{Transition-centered scaffolding:} Moving past the naive planetary Bohr model by explicitly requiring learners to calculate energy differences ($\Delta E = |E_f - E_i| = hc/\lambda$) and map interactive energy levels, addressing the common error that equates a spectral line with a static energy level \citep{savall2016identifying, savall2019problem, ivanjek2020probing}.
+    \item \textbf{Ultra-concurrent delivery of uncertainty-rich data:} Faithfully preserving instrument broadening, detector dark current, and sensor noise across ultra-concurrent data streams \citep{arguedas2021design, navarro2024study}, guiding distance engineering students to propagate authentic uncertainties and perform non-linear $\chi^2$ regressions \citep{caetano2022physics}.
+    \item \textbf{Collaborative and multi-representational structuring within ADDIE:} Interweaving multiple representations (verbal, mathematical, graphical, and phenomenological, \citealt{fatmaryanti2024active}) with structured peer discussion channels \citep{rosen2023mixed, lockett2026investigation} to mitigate isolation in asynchronous distance learning.
+\end{enumerate}
+
+\subsection{Limitations and future research directions}
+Several methodological limitations of this scoping review must be acknowledged transparently: (i) eligibility criteria were refined iteratively during scoping calibration to retain foundational ADDIE anchors (e.g., the textbook \citealt{branch2009instructional}) alongside diagnostic PER benchmarks across the three axes; (ii) database search syntax was not uniform across platforms, and Scopus applied a post-2012 filter (\texttt{PUBYEAR > 2012}) that partially contributes to the observed 2012--2013 count increase; (iii) bibliometric visualizations (Figures \ref{fig:temporal_and_sources}--\ref{fig:heatmap_facetas_lugares}) summarize the $1,620$ unique unscreened records rather than exclusively the $25$ included studies; (iv) primary title and abstract screening was conducted by the lead author with team review of full-text inclusions, without computing a formal inter-rater agreement statistic ($\kappa$); (v) the search cutoff in January 2026 means 2026 publication counts represent partial early-indexed records; (vi) five of the 25 included studies (IDs 09, 10, 11, 13, and 18) are authored or co-authored by members of the present review team; and (vii) the search strings included the team's own ``ultra-concurrent'' coinage.
+
+Because the formalization of UCL dates to 2021 \citep{arguedas2021design}, empirical interventions coupling UCL with modern physics, quantum spectroscopy, and thermal radiation represent an uncharted research frontier. Addressing this empty intersection represents a priority direction for future research: leveraging the diagnostics of this PRISMA-ScR review to design, implement, and empirically validate ADDIE-engineered modern physics UCL for distance higher education.
+
+\section{Conclusions}
+
+This PRISMA-ScR scoping review ($N = 1,949$ identified; $1,620$ unique screened; $115$ full-text assessed; $90$ excluded; $N = 25$ included studies) maps three distinct literatures—systematic instructional design, RL and UCL engineering, and physics education research—and documents that their three-way intersection is currently empty among the 25 included studies. By examining the ADDIE instructional design framework, UCL architectures, and conceptual difficulties in atomic spectra and blackbody radiation, this review suggests that expanding experimental access in distance modern physics requires intentional pedagogical scaffolding alongside authentic metrological data. Within systemic instructional engineering, these findings directly inform the foundational Analysis phase of the ADDIE model, providing an empirical baseline and proposed design specifications to guide the future development and validation of modern physics UCL in distance higher education.
+
+\section*{Data availability statement}
+The datasets analyzed and reproducible code supporting the conclusions of this study—including record identifiers, verified DOIs, deduplicated corpus metadata, study-level extraction matrices, and the bibliometric Jupyter Notebook—will be made publicly available in the project's GitHub repository (\url{https://github.com/enavaucr/scoping-review-physics-addie}) and archived with a persistent DOI (Zenodo/OSF) upon publication. Due to commercial database licensing restrictions, raw verbatim export files from Scopus and Web of Science are not redistributed publicly; further inquiries can be directed to the corresponding author.
+
+\section*{Ethics statement}
+Ethical approval was not required for this study in accordance with local legislation and institutional requirements because it is a scoping review based exclusively on previously published, publicly accessible scientific literature and involves no human participants, animal subjects, or personal data.
+
+\section*{Author contributions}
+EA-N: Conceptualization, Data curation, Formal analysis, Investigation, Methodology, Software, Visualization, Writing -- original draft, Writing -- review \& editing. TR-S: Conceptualization, Validation, Writing -- review \& editing. CA-M: Conceptualization, Methodology, Resources, Supervision, Writing -- review \& editing. CM-L: Conceptualization, Project administration, Supervision, Writing -- review \& editing. All authors contributed to the article and approved the submitted version.
+
+\section*{Funding}
+The author(s) declare that no financial support was received for the research, authorship, and/or publication of this article.
+
+\section*{Acknowledgments}
+The authors acknowledge the institutional and academic support of the Remote Experimentation Laboratory (LER) at Universidad Estatal a Distancia (UNED), Costa Rica, the Universidad de Costa Rica (UCR), and the Graduate Program in Physics Education at CICATA Unidad Legaria, Instituto Polit\'ecnico Nacional (IPN), Mexico.
+
+\section*{Conflict of interest}
+The authors declare that five of the 25 included studies (IDs 09, 10, 11, 13, and 18) are authored or co-authored by members of the present review team, and two of these (IDs 09 and 13) involve institutional research collaboration between UNED Costa Rica and the developers of LabsLand (ID 12). To minimize appraisal bias, data extraction and synthesis for these studies were independently verified by non-participating co-authors. The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest.
+
+\section*{Supplementary material}
+The Supplementary Material for this article—including the bibliometric replication Jupyter Notebook, the study-level extraction matrices, the 22-item PRISMA-ScR audit checklist, and high-resolution bilingual figures—is hosted in the project's GitHub repository (\url{https://github.com/enavaucr/scoping-review-physics-addie}) and will be archived with a persistent DOI (Zenodo/OSF) upon publication.
+
+\bibliographystyle{Frontiers-Harvard}
+\bibliography{references}
+
+\end{document}
