@@ -1,6 +1,7 @@
 # Integrating Instructional Design and Remote Experimentation in Modern Physics Education
 ## A PRISMA-ScR Scoping Review on ADDIE, Ultra-Concurrent Laboratories, and Conceptual Difficulties
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25400217.svg)](https://doi.org/10.5281/zenodo.25400217)
 [![PRISMA-ScR](https://img.shields.io/badge/Methodology-PRISMA--ScR-blue.svg)](http://www.prisma-statement.org/Extensions/ScopingReviews)
 [![Target Journal](https://img.shields.io/badge/Target%20Journal-Frontiers%20in%20Education-005a9c.svg)](https://www.frontiersin.org/journals/education)
 [![ADDIE Model](https://img.shields.io/badge/Instructional%20Design-ADDIE%20Framework-orange.svg)](https://link.springer.com/book/10.1007/978-0-387-09506-6)
@@ -120,15 +121,20 @@ All 25 included studies were verified against Crossref DOIs and mapped across th
 
 ## Citation
 
-If you use these datasets, visualizations, or replication scripts, please cite:
+If you use these datasets, visualizations, or replication scripts, please cite the Zenodo archive and manuscript:
+
+> enavaucr. (2026). *enavaucr/scoping-review-physics-addie: v1.0.0 - PRISMA-ScR Scoping Review (ADDIE & Ultra-Concurrent Labs)* (Version v1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25400217
 
 ```bibtex
-@article{ariasnavarro2026integrating,
-  title={Integrating instructional design and remote experimentation in modern physics education: a {PRISMA-ScR} scoping review on {ADDIE}, ultra-concurrent laboratories, and conceptual difficulties},
-  author={Arias-Navarro, Eduardo and Rojas-Sol{'o}rzano, Tom{'a}s and Arguedas-Matarrita, Carlos and Mora-Ley, Cesar},
-  journal={Frontiers in Education},
-  year={2026},
-  url={https://github.com/enavaucr/scoping-review-physics-addie}
+@software{enavaucr_2026_25400217,
+  author       = {enavaucr and Arias-Navarro, Eduardo and Rojas-Sol{'o}rzano, Tom{'a}s and Arguedas-Matarrita, Carlos and Mora-Ley, Cesar},
+  title        = {enavaucr/scoping-review-physics-addie: v1.0.0 - PRISMA-ScR Scoping Review (ADDIE \& Ultra-Concurrent Labs)},
+  month        = dec,
+  year         = 2026,
+  publisher    = {Zenodo},
+  version      = {v1.0.0},
+  doi          = {10.5281/zenodo.25400217},
+  url          = {https://doi.org/10.5281/zenodo.25400217}
 }
 ```
 
