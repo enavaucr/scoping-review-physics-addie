@@ -58,11 +58,16 @@ scoping-review-physics-addie/
 ├── LICENSE                                      # Dual license (CC BY 4.0 for data/manuscript; MIT for code)
 ├── .gitignore                                   # Exclusion rules for build and cache artifacts
 │
-├── data/                                        # Open-access audited datasets and traceability matrices
+├── data/                                        # Audited datasets, traceability matrices, and raw exports
 │   ├── deduplicated_corpus_prisma.csv           # Deduplicated unique corpus metadata (N = 1,620)
 │   ├── included_25_studies_verified.csv         # Audited matrix of the 25 included studies with verified DOIs
 │   ├── included_25_studies_traceability.csv     # Record-level source export traceability matrix
-│   └── database_extraction_summary.csv          # Summary of raw counts by database (N = 1,949)
+│   ├── database_extraction_summary.csv          # Summary of raw counts by database (N = 1,949)
+│   └── raw_exports/                             # Primary database exports used for PRISMA-ScR (N = 1,949)
+│       ├── export_9f18aa7a...csv                # Scopus (n = 641)
+│       ├── savedrecs.xls                        # Web of Science Core Collection (n = 530)
+│       ├── ERIC2026-10-30_*.nbib (3 files)      # ERIC (n = 586)
+│       └── SearchResults(1).csv                 # Springer Nature Link (n = 192)
 │
 ├── figures/                                     # High-resolution publication figures (300 DPI, PNG)
 │   ├── fig_prisma_flow_diagram.png              # Figure 1: PRISMA-ScR flow diagram
@@ -89,7 +94,7 @@ scoping-review-physics-addie/
     └── latex_bibtex_formatting.md               # LaTeX and BibTeX consistency rules
 ```
 
-> **Data Licensing Note:** Due to proprietary licensing restrictions on redistributing verbatim exports from *Scopus* and *Web of Science*, raw commercial export files are not redistributed publicly. Instead, the repository provides the deduplicated corpus metadata (`data/deduplicated_corpus_prisma.csv`), study-level extraction matrices, verified DOIs, and a fully reproducible Jupyter Notebook that runs directly in open-replication mode.
+> **PRISMA-ScR Provenance Note:** The `data/raw_exports/` folder includes the six primary export files from *Scopus* (`n = 641`), *Web of Science Core Collection* (`n = 530`), *ERIC* (`n = 586`, 3 `.nbib` files), and *Springer Nature Link* (`n = 192`) that underpin the `N = 1,949` raw records, automated deduplication, and `N = 25` study traceability matrix.
 
 ---
 
